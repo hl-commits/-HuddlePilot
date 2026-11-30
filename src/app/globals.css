@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --hp-navy: #0f172a;
+  --hp-navy-soft: #1e293b;
+  --hp-bg: #f8fafc;
+  --hp-surface: #ffffff;
+  --hp-border: #e2e8f0;
+  --hp-accent: #0284c7;
+  --hp-accent-hover: #0369a1;
+}
+
+body {
+  background-color: var(--hp-bg);
+  color: #0f172a;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
