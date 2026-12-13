@@ -54,6 +54,42 @@ npm run start
 docker compose up --build
 ```
 
+## Pilot – Hands-Free Desktop Assistant
+
+Pilot runs in the background on Windows and talks to you. You don't need to open the website or type anything.
+
+1. **Turn on the laptop.** Pilot starts at login (once installed) and says *"Pilot is ready."*
+2. **Press `Ctrl + Alt + P` from any window**, wait for the beep, then speak your request. Pilot only uses the microphone after you press the shortcut. Pressing it while Pilot is talking stops it and starts listening.
+3. **What you can say:**
+   - *"Brief me"*: the meetings and tasks completed on the **last working day**, tasks still open, and today's meetings, deadlines and follow-ups.
+   - *"Finalize API documentation is done"* / *"I finished the API testing"* / *"Mark the login page as done"* → the task is ticked in HuddlePilot.
+   - *"What's pending?"*, *"Undo"*
+   - Any other HuddlePilot voice command (*"Schedule a meeting with Priya tomorrow at 3"*, *"What meetings do I have tomorrow?"*). When Pilot asks you to confirm, answer *yes* or *no* after the beep.
+4. **Auto-detection.** Every 10 minutes Pilot checks this laptop for finished work:
+   - a **git commit** whose message matches a task (or contains its id, e.g. `task-6`) → the task is ticked automatically and Pilot tells you (*"say undo if that was wrong"*);
+   - a **saved file** whose name matches a task → Pilot asks *"Is it done?"* and you answer yes or no.
+   Configure what it watches with `JARVIS_GIT_REPOS` / `JARVIS_WATCH_FOLDERS` in `.env.local`.
+
+Pilot runs hidden, with only an icon in the system tray (right-click it: *Talk to Pilot*, *Brief me now*, *Test microphone*, *Open HuddlePilot*, *Open log*, *Exit Pilot*). The shortcut works from any window. To use a different shortcut, run `.\jarvis\start-jarvis.ps1 -Hotkey "Ctrl+Shift+Space"`.
+
+Pilot uses the speech recognizer and voices built into Windows, so it works offline with no API keys.
+
+```powershell
+# Try it now (starts the server if it isn't running):
+powershell -ExecutionPolicy Bypass -File .\jarvis\start-jarvis.ps1
+
+# Start automatically at every login (Startup-folder shortcut, no admin needed):
+powershell -ExecutionPolicy Bypass -File .\jarvis\install-startup.ps1
+
+# Remove from login:
+powershell -ExecutionPolicy Bypass -File .\jarvis\uninstall-startup.ps1
+
+# Test without a microphone (type what you would say):
+powershell -ExecutionPolicy Bypass -File .\jarvis\jarvis.ps1 -TextMode
+```
+
+API used by the agent: `GET /api/jarvis/briefing`, `POST /api/jarvis/command` (`{ text }` or `{ confirm, decision }`), `POST /api/jarvis/auto-check`. The log is in `data/jarvis.log`.
+
 ## Database Setup (Supabase)
 
 To connect a live Supabase project:
